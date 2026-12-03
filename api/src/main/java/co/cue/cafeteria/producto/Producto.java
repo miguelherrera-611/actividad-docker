@@ -68,7 +68,11 @@ public class Producto {
                     "Stock insuficiente de " + nombre + ": hay " + stock + ", se pidieron " + cantidad);
         }
         stock -= cantidad;
-        return cantidad * precio;
+        int total = cantidad * precio;
+        if (cantidad >= 10) {
+            total = total - total / 10;
+        }
+        return total;
     }
 
     /** Suma unidades al stock (llegó mercancía). */
