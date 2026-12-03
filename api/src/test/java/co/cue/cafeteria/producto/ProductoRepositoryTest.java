@@ -44,4 +44,11 @@ class ProductoRepositoryTest {
         assertThat(productos.existsByNombreIgnoreCase("PANDEBONO")).isTrue();
         assertThat(productos.existsByNombreIgnoreCase("Buñuelo")).isFalse();
     }
+
+    @Test
+    void elRangoIncluyeLosLimitesYOrdenaPorPrecio() {
+        List<Producto> enRango = productos.findByPrecioBetweenOrderByPrecio(4500, 5500);
+
+        assertThat(enRango).extracting(Producto::getNombre).containsExactly("Croissant", "Capuchino");
+    }
 }
